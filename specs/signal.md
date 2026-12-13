@@ -9,7 +9,7 @@ $$s \;=\; (\vec\nu,\; \mathit{net},\; \vec\ell,\; \Delta\phi^*,\; \sigma,\; h_0,
 | field | name | type | semantics |
 |-------|------|------|-----------|
 | $\vec\nu$ | [[subject|subjects]] | $N^+$ | the signing [[neurons]] — the authors of the links in $\vec\ell$, one group of links per subject; a signal of one neuron is the common case, a signal of many is one atomic act of many |
-| $\mathit{net}$ | network | $\text{CardId}$ | destination [[network]] this signal is delivered to — a [[card]] id. defaults to the sender's private network |
+| $\mathit{net}$ | network | $\text{CardId}$ | destination [[network]] this signal is delivered to — a [[card]] id. defaults to the sender's private network for a signal of one subject; a signal of many names it explicitly |
 | $\vec\ell$ | links | $(L^+)^m$ | the links, grouped by author: $\vec\ell = (\vec\ell_1, \dots, \vec\ell_m)$ for the $m$ subjects of $\vec\nu$, $\vec\ell_k$ the one or more links of $\nu_k$ — each a 5-tuple $(p, q, \tau, a, v)$. the group is where authorship lives: a cyberlink carries no author field of its own |
 | $\Delta\phi^*$ | [[cyber/impulse]] | $(P \times \mathbb{F}_p)^*$ | sparse [[focus]] update: how the batch of links shifts $\phi^*$ |
 | $\sigma$ | proof | $\Pi$ | [[zheng]] proof covering the [[cyber/impulse]], all conviction box movements, and [[cyberlink]] validity against the current [[BBG]] root |
@@ -28,13 +28,15 @@ $\mathit{net}$ names the [[network]] the signal is delivered to. a network is id
 
 the default is the sender's private network: the zero card (`SELF_NETWORK`) resolves to $\text{private\_network}(\nu) = H(\texttt{"network:"} \,\|\, \nu)$ at the cybergraph boundary. every [[neuron]] writes to its own sovereign private network by default; joining a shared network is the explicit act of setting $\mathit{net}$ to that network's card id. `$CYB` is a [[coin]], so it is never a network — there is no privileged global default.
 
-$\mathit{net}$ is bound into the signal hash, so the destination is tamper-evident in relay. links whose $p$/$q$ live in another network are cross-network — see [[3c]] for [[zheng]] proof-relay; intra-network delivery is assumed here. see [[network]] for the full model.
+the zero card resolves only for a signal of one subject: with $|\vec\nu| > 1$ there is no single $\nu$ to derive from, and no subject's private network is the others' to write into. a signal of many subjects therefore carries an explicit $\mathit{net}$ — acting together is already a deliberate act, and the network it lands in is part of it. the gate rejects an unresolved zero card with `WrongNetwork` ([[validate]]).
+
+$\mathit{net}$ is bound into the signal hash — it sits in the preimage every subject signs ([[validate]], the signature criterion) — so the destination is tamper-evident in relay. links whose $p$/$q$ live in another network are cross-network — see [[3c]] for [[zheng]] proof-relay; intra-network delivery is assumed here. see [[network]] for the full model.
 
 ## zheng proof coverage
 
 $\sigma$ is a single [[zheng]] proof that covers the entire signal atomically:
 
-- correctness of each [[cyberlink]] in $\vec\ell$ (valid particle references, well-formed, and carried in the group of exactly one subject $\nu_k \in \vec\nu$ — its author) — a link carries neither an author field nor a signature of its own: the grouping names the author, and the signature is one per subject over the whole signal, $H(\vec\nu \,\|\, \vec\ell \,\|\, \Delta\phi^* \,\|\, t)$ (see [[validate]], the signature criterion), so no subject's leg can be lifted into a signal its author never saw
+- correctness of each [[cyberlink]] in $\vec\ell$ (valid particle references, well-formed, and carried in the group of exactly one subject $\nu_k \in \vec\nu$ — its author) — a link carries neither an author field nor a signature of its own: the grouping names the author, and the signature is one per subject over the whole signal, $H(\vec\nu \,\|\, \mathit{net} \,\|\, \vec\ell \,\|\, \Delta\phi^* \,\|\, t)$ (see [[validate]], the signature criterion), so no subject's leg can be lifted into a signal its author never saw
 - validity of all conviction box movements (each link's $(\tau, a)$ spend is backed by an unspent output owned by that link's author)
 - conservation over the union: $\sum$ box inputs of all subjects $= \sum$ outputs $+$ fee, one equation for the whole signal
 - correctness of the [[cyber/impulse]] $\Delta\phi^*$ (the [[tri-kernel]] computation against $\text{bbg\_root}$ from the current header)
@@ -45,7 +47,7 @@ one proof for everything. proving $n$ links together costs less than $n$ separat
 
 a signal with $|\vec\nu| > 1$ is how neurons act together: a trade, a settlement, a joint claim. the rules are the single-subject rules applied per author, plus one shared id — the signal's own hash:
 
-- a link's author is the subject whose group carries it — $\ell \in \vec\ell_k$ means $\nu_k$ authored $\ell$. the preimage every subject signs is $H(\vec\nu \,\|\, \vec\ell \,\|\, \Delta\phi^* \,\|\, t)$: the subject vector in order, and $\vec\ell$ serialized group by group with its boundaries, so the mapping group $\to$ subject — permutations of $\vec\nu$ included — is covered by every subject's signature
+- a link's author is the subject whose group carries it — $\ell \in \vec\ell_k$ means $\nu_k$ authored $\ell$. the preimage every subject signs is $H(\vec\nu \,\|\, \mathit{net} \,\|\, \vec\ell \,\|\, \Delta\phi^* \,\|\, t)$: the subject vector in order, the destination $\mathit{net}$, and $\vec\ell$ serialized group by group with its boundaries, so the mapping group $\to$ subject — permutations of $\vec\nu$ included — is covered by every subject's signature
 - authorization and ownership are checked per link against that link's author, never against one signer for all
 - the signal extends every subject's chain: one `prev` per subject, and the signal counts as that subject's step for equivocation ([[order]])
 - conservation is one equation over every subject's boxes; what one subject gives another receives inside the same signal

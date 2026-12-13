@@ -38,7 +38,7 @@ $H$ is collision-resistant -- for all $x \neq x'$, $\Pr[H(x) = H(x')] \leq 2^{-1
 
 ### A2 -- Authentication
 
-Every [[signal]] $s$ carries a valid signature from every one of its subjects: for all $\nu_k \in \vec\nu(s)$, $\operatorname{Verify}(\operatorname{pk}(\nu_k),\; H(s),\; \sigma_k(s)) = \top$, where $H(s) = H(\vec\nu \,\|\, \vec\ell \,\|\, \Delta\phi^* \,\|\, t)$ -- so each subject signs the whole signal, the subject vector and the grouping of the links by author included (see [[validate]], the signature criterion). A signal of one subject is the common case and reduces to the single signature. Authentication is at the signal level — cyberlinks within an invalid signal do not enter $L$, and a signal missing any subject's signature enters for none of them.
+Every [[signal]] $s$ carries a valid signature from every one of its subjects: for all $\nu_k \in \vec\nu(s)$, $\operatorname{Verify}(\operatorname{pk}(\nu_k),\; H(s),\; \sigma_k(s)) = \top$, where $H(s) = H(\vec\nu \,\|\, \mathit{net} \,\|\, \vec\ell \,\|\, \Delta\phi^* \,\|\, t)$ -- so each subject signs the whole signal, the subject vector, the destination $\mathit{net}$ and the grouping of the links by author included (see [[validate]], the signature criterion). A signal of one subject is the common case and reduces to the single signature. Authentication is at the signal level — cyberlinks within an invalid signal do not enter $L$, and a signal missing any subject's signature enters for none of them.
 
 ### A3 -- Append-Only
 
