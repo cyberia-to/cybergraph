@@ -15,7 +15,7 @@ the full set of conditions a signal must satisfy. each is checked one way — at
 | criterion | what must hold | checked by | owner |
 |---|---|---|---|
 | availability | each referenced particle's content is published and retrievable (and hashes to its id) | availability proof (DAS) | [[foculus]] (DAS), [[bbg]] files |
-| signature | for every subject $\nu_k \in \vec\nu$, a valid signature from $\nu_k$ over $H(\vec\ell \,\|\, \Delta\phi^* \,\|\, t)$ — each subject signs the whole signal, grouping included | σ | [[mudra]] |
+| signature | for every subject $\nu_k \in \vec\nu$, a valid signature from $\nu_k$ over $H(\vec\nu \,\|\, \vec\ell \,\|\, \Delta\phi^* \,\|\, t)$ — each subject signs the whole signal: the subject vector in order, and $\vec\ell$ serialized group by group, so the group boundaries and the group count $m = |\vec\nu|$ are inside the preimage | σ | [[mudra]] |
 | cyberlink validity | each $\ell \in \vec\ell$ has valid particle references, is well-formed, and lies in the group $\vec\ell_k$ of exactly one subject $\nu_k \in \vec\nu$ — its author | σ | [[hemera]] |
 | box unspent | each spent [[box]]'s nullifier is live — $N(n) \neq 0$ (opening into $N(x)$) | σ | [[bbg]] |
 | box ownership | the spender owns it — $A(c)$ resolves to the key of that link's author (opening into $A(x)$) | σ | [[bbg]] |
@@ -29,7 +29,9 @@ the bulk is one verification — `decide(σ)`, $O(\log n)$, no re-execution. ava
 
 box unspent is the structural double-spend invariant ($N(n)=0 \Rightarrow$ reject); box ownership is the semantic layer on top — the *right* neuron is spending, not just that the box is unspent.
 
-every per-author criterion above — cyberlink validity, box ownership, focus sufficiency — reads a link's author off the signal, not off the link: $\vec\ell$ is grouped by author ([[signal]], the $\vec\ell$ field), and the author of $\ell \in \vec\ell_k$ is $\nu_k$. the grouping is inside the signed preimage $H(\vec\ell \,\|\, \Delta\phi^* \,\|\, t)$, so regrouping a link under another subject breaks every subject's signature.
+every per-author criterion above — cyberlink validity, box ownership, focus sufficiency — reads a link's author off the signal, not off the link: $\vec\ell$ is grouped by author ([[signal]], the $\vec\ell$ field), and the author of $\ell \in \vec\ell_k$ is $\nu_k$.
+
+the mapping group $\to$ subject is what those criteria read, so the preimage signs it whole: $H(\vec\nu \,\|\, \vec\ell \,\|\, \Delta\phi^* \,\|\, t)$ carries the subject vector in its order and the link groups in theirs, group boundaries included. moving a link from one group to another, reordering $\vec\nu$, and splitting or merging a group all change the preimage, so each breaks every subject's signature. what the signature does not cover is the non-σ conditions — chain position and routing ([[order]], [[network]]) — and $h_0$ / $h_1$, which the chain assigns.
 
 ## reject reasons
 

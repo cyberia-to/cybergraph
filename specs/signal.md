@@ -34,7 +34,7 @@ $\mathit{net}$ is bound into the signal hash, so the destination is tamper-evide
 
 $\sigma$ is a single [[zheng]] proof that covers the entire signal atomically:
 
-- correctness of each [[cyberlink]] in $\vec\ell$ (valid particle references, well-formed, and carried in the group of exactly one subject $\nu_k \in \vec\nu$ — its author) — a link carries neither an author field nor a signature of its own: the grouping names the author, and the signature is one per subject over the whole signal, $H(\vec\ell \,\|\, \Delta\phi^* \,\|\, t)$ (see [[validate]], the signature criterion), so no subject's leg can be lifted into a signal its author never saw
+- correctness of each [[cyberlink]] in $\vec\ell$ (valid particle references, well-formed, and carried in the group of exactly one subject $\nu_k \in \vec\nu$ — its author) — a link carries neither an author field nor a signature of its own: the grouping names the author, and the signature is one per subject over the whole signal, $H(\vec\nu \,\|\, \vec\ell \,\|\, \Delta\phi^* \,\|\, t)$ (see [[validate]], the signature criterion), so no subject's leg can be lifted into a signal its author never saw
 - validity of all conviction box movements (each link's $(\tau, a)$ spend is backed by an unspent output owned by that link's author)
 - conservation over the union: $\sum$ box inputs of all subjects $= \sum$ outputs $+$ fee, one equation for the whole signal
 - correctness of the [[cyber/impulse]] $\Delta\phi^*$ (the [[tri-kernel]] computation against $\text{bbg\_root}$ from the current header)
@@ -43,15 +43,15 @@ one proof for everything. proving $n$ links together costs less than $n$ separat
 
 ## many subjects, one act
 
-a signal with $|\vec\nu| > 1$ is how neurons act together: a trade, a settlement, a joint claim. the rules are the single-subject rules applied per author, plus one shared id:
+a signal with $|\vec\nu| > 1$ is how neurons act together: a trade, a settlement, a joint claim. the rules are the single-subject rules applied per author, plus one shared id — the signal's own hash:
 
-- a link's author is the subject whose group carries it — $\ell \in \vec\ell_k$ means $\nu_k$ authored $\ell$. the grouping is inside $\vec\ell$, so every subject's signature over $H(\vec\ell \,\|\, \Delta\phi^* \,\|\, t)$ covers who authored what
+- a link's author is the subject whose group carries it — $\ell \in \vec\ell_k$ means $\nu_k$ authored $\ell$. the preimage every subject signs is $H(\vec\nu \,\|\, \vec\ell \,\|\, \Delta\phi^* \,\|\, t)$: the subject vector in order, and $\vec\ell$ serialized group by group with its boundaries, so the mapping group $\to$ subject — permutations of $\vec\nu$ included — is covered by every subject's signature
 - authorization and ownership are checked per link against that link's author, never against one signer for all
 - the signal extends every subject's chain: one `prev` per subject, and the signal counts as that subject's step for equivocation ([[order]])
 - conservation is one equation over every subject's boxes; what one subject gives another receives inside the same signal
 - the signal lands for every subject or for none — a failed leg rejects the whole signal, no partial entry into $L$
 
-the signal id is shared by every leg, so a subject can show its receipt for the joint act without the others' private state. see [[receipt]] for the object a subject keeps
+the signal id is the signal's own hash $H(s)$ — the `hash` column of the exposed `signals` relation ([[query]]) — and it is the same for every leg, so a subject names the joint act by that id without the others' private state
 
 ## two effects
 

@@ -2,7 +2,7 @@
 
 the local-first cyberlink processor. signal in, graph out.
 
-cybergraph turns a neuron's signed, proven [[signal]]s into an authenticated knowledge graph and lets anything read it. the unit it processes is the **signal**; the [[cyberlink]]s a signal carries are what land in the graph. it validates each signal's proof, orders signals into a per-neuron causal chain, applies their cyberlinks to state, and exposes the result to queries. local-first: one instance processes whatever it is pointed at — a single neuron, an avatar, a shared network — at whatever scope it is configured for.
+cybergraph turns signed, proven [[signal]]s into an authenticated knowledge graph and lets anything read it. the unit it processes is the **signal**; the [[cyberlink]]s a signal carries are what land in the graph. it validates each signal's proof, orders signals into each subject's causal chain, applies their cyberlinks to state, and exposes the result to queries. local-first: one instance processes whatever it is pointed at — a single neuron, an avatar, a shared network — at whatever scope it is configured for.
 
 it owns the **signal lifecycle** — declare, complete, commit. it does not compute focus ([[tru]]), store state ([[bbg]]), move bytes ([[foculus]] / [[radio]]), define value ([[tok]] via the [[plumb]] operations), or construct proofs ([[zheng]]). it is the spine those attach to.
 

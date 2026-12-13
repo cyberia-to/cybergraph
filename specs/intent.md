@@ -37,7 +37,7 @@ if the neuron never seals, the intent record stays in the [[cybergraph]] at ince
 
 ### cascaded
 
-the multi-subject [[signal]] governs how neurons act together inside one step: one proof, one conservation equation, one id, per-author authorization ([[signal]], many subjects one act). cascade is the layer above it, across steps — it composes signals in time, it does not give neurons a second way to co-sign one. a neuron declares an intent with scope that invites participation; subscribers observe it and seal sub-signals, each a signal of the ordinary shape and each multi-subject in its own right; the lead neuron's closing signal carries a recursive [[zheng]] proof over the stages. see [[cascade]] for the staged protocol
+the multi-subject [[signal]] governs how neurons act together inside one step: one proof, one conservation equation, one id (the signal hash), per-author authorization ([[signal]], many subjects one act). cascade is the layer above it, across steps — it composes signals in time, it does not give neurons a second way to co-sign one. a neuron declares an intent with scope that invites participation; subscribers observe it and seal sub-signals, each a signal of the ordinary shape and each multi-subject in its own right; the lead neuron's closing signal carries a recursive [[zheng]] proof over the stages. see [[cascade]] for the staged protocol
 
 ## completion — how an intent becomes a complete signal
 
