@@ -88,7 +88,7 @@ cybergraph is exactly its structure — `cybergraph ← signals ← cyberlinks`,
 
 - the structure — [cybergraph](specs/cybergraph.md), [signal](specs/signal.md), [cyberlink](specs/cyberlink.md), [intent](specs/intent.md)
 - a cyberlink is `link + box + valence` — [link](specs/link.md) (from [card] → to [card]), [box](specs/box.md) ([coin] + [amount](specs/amount.md)), [valence](specs/valence.md); the node a card can be is the [particle](specs/particle.md)
-- signal fields — [neuron](specs/neuron.md), [network](specs/network.md), [impulse](specs/impulse.md), [proof](specs/proof.md)
+- signal fields — [subjects](specs/neuron.md), [network](specs/network.md), [impulse](specs/impulse.md), [proof](specs/proof.md)
 - emergents — [axon](specs/axon.md), [attention](specs/attention.md)
 - process (mechanism) — [validate](specs/validate.md), [order](specs/order.md), [apply](specs/apply.md), [expose](specs/expose.md)
 - reads — [query](specs/query.md), [staking](specs/staking.md)
