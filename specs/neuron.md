@@ -22,7 +22,7 @@ a neuron is a tuple $(\text{id}, \text{pk}, S, F, K)$:
 
 **N1 (identity uniqueness):** no two neurons share an identity. $\text{id}(\nu_1) = \text{id}(\nu_2) \Rightarrow \nu_1 = \nu_2$.
 
-**N2 (costly participation):** every [[cyberlink]] in a [[signal]] consumes focus. $\Delta F \geq |\vec\ell| \cdot c_{\min}$ where $c_{\min}$ is the minimum focus cost per link.
+**N2 (costly participation):** every [[cyberlink]] in a [[signal]] consumes focus, charged to its author. for each subject $\nu_k$ of the signal, $\Delta F(\nu_k) \geq |\vec\ell_k| \cdot c_{\min}$ — its own group of links, not the signal's whole $\vec\ell$ — where $c_{\min}$ is the minimum focus cost per link.
 
 **N3 (stake-bounded links):** a neuron cannot commit [[cyberlinks]] with total [[amount]] exceeding available stake. conviction boxes are created and locked.
 

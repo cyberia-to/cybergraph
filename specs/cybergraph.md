@@ -24,7 +24,7 @@ $$\mathbb{G} = (P,\; N,\; L)$$
 
 $H: \text{Val} \to \mathbb{F}_p^8$ is the global [[Hemera]] hash primitive, fixed at genesis. Every particle is a hash of some value -- $P$ is a subset of $H$'s image. $\mathcal{T}$ and the karma function $\kappa$ are derived from $L$.
 
-Each element $\ell \in L$ is a [[cyberlink]] -- a 5-tuple $(p, q, \tau, a, v)$ carrying two [[particles]], a conviction stake, and an epistemic [[valence]]. The signing [[neuron]] $\nu$ and block height $t$ are attributes of the containing [[signal]], not of the cyberlink itself. The cyberlink is the only primitive from which the entire graph is built. See [[cyberlink]] for the full field specification, box mechanics, and CRUD semantics.
+Each element $\ell \in L$ is a [[cyberlink]] -- a 5-tuple $(p, q, \tau, a, v)$ carrying two [[particles]], a conviction stake, and an epistemic [[valence]]. The authoring [[neuron]] $\nu(\ell)$ and block height $t$ are attributes of the containing [[signal]], not of the cyberlink itself: a signal carries a vector of subjects $\vec\nu$ and its links grouped one group per subject, and $\nu(\ell)$ is the subject whose group carries $\ell$ (see [[signal]]). The cyberlink is the only primitive from which the entire graph is built. See [[cyberlink]] for the full field specification, box mechanics, and CRUD semantics.
 
 ---
 
@@ -38,7 +38,7 @@ $H$ is collision-resistant -- for all $x \neq x'$, $\Pr[H(x) = H(x')] \leq 2^{-1
 
 ### A2 -- Authentication
 
-Every [[signal]] $s$ carries a valid signature from its creating [[neuron]]: $\operatorname{Verify}(\operatorname{pk}(\nu(s)),\; H(s),\; \sigma(s)) = \top$. Authentication is at the signal level — cyberlinks within an invalid signal do not enter $L$.
+Every [[signal]] $s$ carries a valid signature from every one of its subjects: for all $\nu_k \in \vec\nu(s)$, $\operatorname{Verify}(\operatorname{pk}(\nu_k),\; H(s),\; \sigma_k(s)) = \top$, where $H(s) = H(\vec\nu \,\|\, \mathit{net} \,\|\, \vec\ell \,\|\, \Delta\phi^* \,\|\, t)$ -- so each subject signs the whole signal, the subject vector, the destination $\mathit{net}$ and the grouping of the links by author included (see [[validate]], the signature criterion). A signal of one subject is the common case and reduces to the single signature. Authentication is at the signal level — cyberlinks within an invalid signal do not enter $L$, and a signal missing any subject's signature enters for none of them.
 
 ### A3 -- Append-Only
 
@@ -72,9 +72,9 @@ where $r: \mathcal{T} \to \mathbb{R}_+$ converts token denomination to a common 
 
 With the epistemic layer active (ICBS markets running and karma accumulated), the effective adjacency modifies each link's weight by market belief and neuron trust:
 
-$$A^{\text{eff}}_{pq} = \sum_{\substack{\ell \in L \\ \operatorname{src}(\ell)=p,\; \operatorname{tgt}(\ell)=q}} a(\ell)\cdot \kappa(\nu(s_\ell))\cdot f(m(\ell))$$
+$$A^{\text{eff}}_{pq} = \sum_{\substack{\ell \in L \\ \operatorname{src}(\ell)=p,\; \operatorname{tgt}(\ell)=q}} a(\ell)\cdot \kappa(\nu(\ell))\cdot f(m(\ell))$$
 
-where $s_\ell$ is the [[signal]] containing $\ell$, $\kappa: N \to \mathbb{R}_+$ is [[karma]] (accumulated [[Bayesian Truth Serum|BTS]] score history), $m: L \to [0,1]$ is the [[inversely coupled bonding surface|ICBS]] reserve ratio (market-implied probability that the link is valid), and $f: [0,1] \to [0,1]$ maps market price to a weight multiplier. Edges the collective disbelieves are suppressed toward zero. This is [[market inhibition]] -- the inhibitory signal that makes $\mathbb{G}$ computationally equivalent to a neural network with both excitation and inhibition.
+where $\nu(\ell)$ is the link's author — the subject of the containing [[signal]] whose group carries $\ell$, which for a signal of one subject is that signal's only neuron — $\kappa: N \to \mathbb{R}_+$ is [[karma]] (accumulated [[Bayesian Truth Serum|BTS]] score history), $m: L \to [0,1]$ is the [[inversely coupled bonding surface|ICBS]] reserve ratio (market-implied probability that the link is valid), and $f: [0,1] \to [0,1]$ maps market price to a weight multiplier. Edges the collective disbelieves are suppressed toward zero. This is [[market inhibition]] -- the inhibitory signal that makes $\mathbb{G}$ computationally equivalent to a neural network with both excitation and inhibition.
 
 ### Tri-Kernel Composite
 
