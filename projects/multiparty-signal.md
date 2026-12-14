@@ -22,6 +22,7 @@ cybergraph's specs described a signal as one neuron's commitment: one $\nu$ in `
 | 2 | the intent demand face — the `sealer` and `offer` scope fields, the signal's $i$ field, the seal nullifier in [[bbg]], the `BadSeal` reject | `specs/intent.md`, `specs/validate.md` | written in cybergraph#24 and taken out of it on review, so that 1 can merge alone; the text as written is in commit `fe8948e`. its own pull request, after the open question below |
 | 3 | the chain envelope's multi-signer form — one `from` and one NSIG1 per envelope today | soft3 `specs/chain.md` §2.1 | not started |
 | 4 | the implementation under the specs, once 1–3 are decided | cybergraph, foculus, bbg | not started |
+| 5 | the repository checks itself — cargo test, clippy and fmt against pinned siblings; page checks (links, 500 lines, frontmatter, English); one definition of the signal compared on every page that restates it, retired forms, and a shape lock that makes any change to the signal's shape one declared act | `projects/checks.md`, `specs/definitions.toml`, `ci/`, `scripts/check.nu`, `.github/workflows/checks.yml`, `rust-toolchain.toml`; a proposed `[repo.cybergraph]` row for the apparatus owner | specified in `projects/checks.md`; lands after cybergraph#24 |
 
 the project is over when a signal of many subjects is one object from the spec down to the wire.
 
