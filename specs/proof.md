@@ -10,7 +10,7 @@ the σ field of a [[signal]]: a single [[zheng]] proof. it is the signal's **evi
 
 ## what it is
 
-σ is produced by the neuron at sealing, taken over the [[nox]] execution of the [[intent]]'s scope, and verified by anyone in $O(\log n)$ via `decide(σ)`. it is a **content proof** — it attests the signal's computation is correct against the committed root. it is not the identity signature (separate), and not a chain-position fact (that is [[order]]'s).
+σ is produced at sealing by the signal's subjects — one proof for all of them, whatever their number — taken over the [[nox]] execution of the [[intent]]'s scope, and verified by anyone in $O(\log n)$ via `decide(σ)`. it is a **content proof** — it attests the signal's computation is correct against the committed root. it is not the subjects' identity signatures (separate), and not a chain-position fact (that is [[order]]'s).
 
 ## what it attests
 

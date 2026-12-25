@@ -47,13 +47,13 @@ every relation is a stored CozoDB relation keyed by content-addressed identifier
 
 ### `cyberlinks`
 
-every cyberlink that has entered the authenticated record. one row per `(neuron, step)` position in a signal — the atomic assertion.
+every cyberlink that has entered the authenticated record. one row per link, keyed by its author's position in the signal — the atomic assertion. `neuron` is the link's author — the subject of the containing signal whose group of links carries it ([[signal]]) — so the links of a signal of many subjects split across those subjects' `(neuron, step)` positions and `idx` numbers each group from zero.
 
 ```datalog
 :create cyberlinks {
-    neuron:  Bytes,    // 32-byte NeuronId
-    step:    Int,      // position within neuron's signal chain
-    idx:     Int,      // position within signal's link batch
+    neuron:  Bytes,    // 32-byte NeuronId — the link's author
+    step:    Int,      // position within that author's signal chain
+    idx:     Int,      // position within that author's group of the signal's links
     =>
     from:    Bytes,    // source particle (32 bytes)
     to:      Bytes,    // target particle (32 bytes)
@@ -94,20 +94,22 @@ every neuron that has submitted at least one signal.
 
 ### `signals`
 
-every finalized signal (header only; the cyberlink batch is normalized into `cyberlinks`).
+every finalized signal (header only; the cyberlink batch is normalized into `cyberlinks`). a signal of many subjects is one object with one `hash`, and it appears here as one row per subject — its position in that subject's chain, with that subject's `prev`. the key stays `(neuron, step)`; `hash` is what joins the rows of one signal back into it.
 
 ```datalog
 :create signals {
-    neuron: Bytes,
-    step:   Int,
+    neuron: Bytes,         // a subject of the signal — one row per subject
+    step:   Int,           // position in that subject's chain
     =>
-    prev:         Bytes,   // hash of previous signal in neuron's chain
+    prev:         Bytes,   // hash of that subject's previous signal
     merkle_clock: Bytes,
     vdf_proof:    Bytes,
     height:       Int,
-    hash:         Bytes,
+    hash:         Bytes,   // the signal id — the same value in every subject's row
 }
 ```
+
+so the rows of one signal are `?[neuron, step] := *signals{neuron, step, hash: $h}`, and a single-subject signal is the one-row case.
 
 ### `axons` (derived)
 

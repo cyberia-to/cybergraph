@@ -36,7 +36,9 @@ $$\text{private\_network}(\nu) = H(\texttt{"network:"} \,\|\, \nu)$$
 the private network card is derived deterministically from the neuron — it needs
 no minting step and is owned by $\nu$. on the wire, the zero card
 (`SELF_NETWORK`) is the sentinel for "my private network"; cybergraph resolves it
-to $\text{private\_network}(\nu)$ when the signal is committed.
+to $\text{private\_network}(\nu)$ when the signal is committed. the sentinel is
+defined for a signal of one subject only — a signal of many has no single $\nu$ to
+derive from, so it must name its $\mathit{net}$ explicitly ([[signal]]).
 
 joining a shared network is opt-in: the neuron sets $\mathit{net}$ to that
 network's card id. this matches cyber's local-first, private-by-default stance —

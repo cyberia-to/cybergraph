@@ -2,7 +2,7 @@
 
 the local-first cyberlink processor. signal in, graph out.
 
-cybergraph turns a neuron's signed, proven [[signal]]s into an authenticated knowledge graph and lets anything read it. the unit it processes is the **signal**; the [[cyberlink]]s a signal carries are what land in the graph. it validates each signal's proof, orders signals into a per-neuron causal chain, applies their cyberlinks to state, and exposes the result to queries. local-first: one instance processes whatever it is pointed at — a single neuron, an avatar, a shared network — at whatever scope it is configured for.
+cybergraph turns signed, proven [[signal]]s into an authenticated knowledge graph and lets anything read it. the unit it processes is the **signal**; the [[cyberlink]]s a signal carries are what land in the graph. it validates each signal's proof, orders signals into each subject's causal chain, applies their cyberlinks to state, and exposes the result to queries. local-first: one instance processes whatever it is pointed at — a single neuron, an avatar, a shared network — at whatever scope it is configured for.
 
 it owns the **signal lifecycle** — declare, complete, commit. it does not compute focus ([[tru]]), store state ([[bbg]]), move bytes ([[foculus]] / [[radio]]), define value ([[tok]] via the [[plumb]] operations), or construct proofs ([[zheng]]). it is the spine those attach to.
 
@@ -53,7 +53,7 @@ each is a static handoff to one companion. no decisions.
 | step | cybergraph | hands off to |
 |---|---|---|
 | [validate](specs/validate.md) | check the [[proof]] σ covers the signal against the root | verify only — [[zheng]] constructs |
-| [order](specs/order.md) | append to the neuron's [[signal]] chain; reject equivocation | [[foculus]] (hash chain, VDF) |
+| [order](specs/order.md) | append to each subject's [[signal]] chain; reject equivocation | [[foculus]] (hash chain, VDF) |
 | [apply](specs/apply.md) | move each cyberlink's [[box]] into state — particle energy, axon weights, focus debit | [[bbg]] (`insert`, the mutator set) |
 | [expose](specs/expose.md) | answer reads over the committed graph | [[inf]] (datalog), [[tru]] (focus) |
 
@@ -88,7 +88,7 @@ cybergraph is exactly its structure — `cybergraph ← signals ← cyberlinks`,
 
 - the structure — [cybergraph](specs/cybergraph.md), [signal](specs/signal.md), [cyberlink](specs/cyberlink.md), [intent](specs/intent.md)
 - a cyberlink is `link + box + valence` — [link](specs/link.md) (from [card] → to [card]), [box](specs/box.md) ([coin] + [amount](specs/amount.md)), [valence](specs/valence.md); the node a card can be is the [particle](specs/particle.md)
-- signal fields — [neuron](specs/neuron.md), [network](specs/network.md), [impulse](specs/impulse.md), [proof](specs/proof.md)
+- signal fields — [subjects](specs/neuron.md), [network](specs/network.md), [impulse](specs/impulse.md), [proof](specs/proof.md)
 - emergents — [axon](specs/axon.md), [attention](specs/attention.md)
 - process (mechanism) — [validate](specs/validate.md), [order](specs/order.md), [apply](specs/apply.md), [expose](specs/expose.md)
 - reads — [query](specs/query.md), [staking](specs/staking.md)
